@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Konsultan Uang Digital</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(135deg,#6a11cb,#2575fc,#ff6b81);
+      background-size:400% 400%;
+      animation:bg 10s ease infinite;
+      overflow:hidden;
+    }
+
+    @keyframes bg{
+      0%{
+        background-position:0% 50%;
+      }
+      50%{
+        background-position:100% 50%;
+      }
+      100%{
+        background-position:0% 50%;
+      }
+    }
+
+    .container{
+      width:90%;
+      max-width:700px;
+      background:white;
+      padding:35px;
+      border-radius:25px;
+      text-align:center;
+      box-shadow:0 10px 30px rgba(0,0,0,0.3);
+      animation:muncul 1s ease;
+    }
+
+    @keyframes muncul{
+      from{
+        opacity:0;
+        transform:scale(0.7);
+      }
+      to{
+        opacity:1;
+        transform:scale(1);
+      }
+    }
+
+    h1{
+      color:#222;
+      margin-bottom:20px;
+      font-size:35px;
+    }
+
+    p{
+      color:#444;
+      line-height:1.7;
+      margin-bottom:10px;
+      font-size:18px;
+    }
+
+    .pilihan{
+      margin-top:30px;
+      display:flex;
+      flex-direction:column;
+      gap:20px;
+    }
+
+    button{
+      border:none;
+      padding:20px;
+      border-radius:20px;
+      font-size:22px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.4s;
+      color:white;
+    }
+
+    /* pilihan kecil */
+    .skin{
+      background:#ff4757;
+      transform:scale(0.8);
+      opacity:0.7;
+    }
+
+    .kuota{
+      background:#ffa502;
+      transform:scale(0.8);
+      opacity:0.7;
+    }
+
+    /* pilihan terbesar */
+    .tabung{
+      background:#2ed573;
+      transform:scale(1.2);
+      box-shadow:0 0 25px #2ed573;
+    }
+
+    button:hover{
+      transform:scale(1.1);
+    }
+
+    .hasil{
+      margin-top:30px;
+      background:#f1f2f6;
+      padding:20px;
+      border-radius:20px;
+      display:none;
+      animation:fade 0.5s ease;
+    }
+
+    @keyframes fade{
+      from{
+        opacity:0;
+        transform:translateY(20px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    .emoji{
+      font-size:60px;
+      margin-bottom:10px;
+    }
+
+    h2{
+      margin-bottom:10px;
+      color:#222;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>💰 Konsultan Uang Digital</h1>
+
+    <p>
+      Seseorang memiliki saldo e-wallet Rp100.000 hasil tabungan.
+    </p>
+
+    <p>
+      Ada diskon skin game 70%, tetapi kuota internet tinggal 1 GB.
+    </p>
+
+    <p>
+      Pilih keputusan terbaik:
+    </p>
+
+    <div class="pilihan">
+
+      <button class="skin" onclick="pilih('skin')">
+        🎮 Beli Skin Game
+      </button>
+
+      <button class="kuota" onclick="pilih('kuota')">
+        📶 Beli Paket Data
+      </button>
+
+      <button class="tabung" onclick="pilih('tabung')">
+        💵 Simpan Saldo
+      </button>
+
+    </div>
+
+    <div class="hasil" id="hasil"></div>
+
+  </div>
+
+  <script>
+
+    function pilih(pilihan){
+
+      const hasil = document.getElementById("hasil");
+
+      hasil.style.display = "block";
+
+      if(pilihan === "skin"){
+
+        hasil.innerHTML = `
+          <div class="emoji">🎮</div>
+          <h2>Kamu Memilih Skin Game</h2>
+          <p>
+            Skin game memang menarik karena diskon besar,
+            tetapi uang tabungan akan cepat habis.
+          </p>
+        `;
+      }
+
+      else if(pilihan === "kuota"){
+
+        hasil.innerHTML = `
+          <div class="emoji">📶</div>
+          <h2>Kamu Memilih Paket Data</h2>
+          <p>
+            Paket data penting untuk komunikasi,
+            belajar, dan kebutuhan internet lainnya.
+          </p>
+        `;
+      }
+
+      else if(pilihan === "tabung"){
+
+        hasil.innerHTML = `
+          <div class="emoji">💰</div>
+          <h2>Pilihan Terbaik: Simpan Saldo</h2>
+          <p>
+            Menyimpan uang adalah keputusan paling bijak.
+            Tabungan dapat digunakan untuk kebutuhan penting di masa depan.
+          </p>
+        `;
+      }
+
+    }
+
+  </script>
+
+</body>
+</html>
